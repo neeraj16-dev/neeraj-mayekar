@@ -1,0 +1,11 @@
+# The data pack must never be committed (brief, section 4.1)
+data/
+gps/
+stations.csv
+maintenance_log.md
+*.nmea
+weather-network/
+
+__pycache__/
+*.pyc
+.venv/

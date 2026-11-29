@@ -1,0 +1,5 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,station position wrong in stations.csv,correct,The median of 1146 checksum-valid GPS fixes is 20.5 km from the install sheet; correct lat 39.57 -> 39.7540 (GPS fixes scatter by only 2 m).
+S06,timestamp_utc,2025-03-24 16:10,2025-04-11 23:50,logger clock 6 h behind UTC,correct,"435 checksum-valid GPS fixes (NMEA lines 665-1176) show the logger clock 6 h behind GPS UTC from CSV line 3411 (logged 2025-03-24 10:10) to line 6049; add 6 h to these timestamps (and to the logger timestamps in the NMEA file, not the GPS times inside the sentences)."
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing data,exclude,No rows exist for 214 intervals (35.7 h); the GPS file has no sentences in this interval either. Nothing can be recovered from the pack.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicated rows,exclude,"CSV lines 5836-5979 are exact copies of lines 4828-4971, appended after the last row (2025-04-11 23:50); exclude the 144 copies and keep the originals."
