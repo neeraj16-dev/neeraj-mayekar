@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spring Weather Network — Health Report</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 24px 16px;
+        background: #f2f2f2;
+        color: #111111;
+        font-family: Calibri, "Segoe UI", Candara, Arial, sans-serif;
+        font-size: 11.5pt;
+        line-height: 1.5;
+    }
+
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 14mm 16mm;
+      background: #ffffff;
+    }
+
+    header {
+      border-bottom: 1.5pt solid #111111;
+      padding-bottom: 8pt;
+      margin-bottom: 14pt;
+    }
+
+    h1 {
+      font-size: 16.5pt;
+      font-weight: 700;
+      margin: 0 0 4pt 0;
+      line-height: 1.2;
+    }
+
+    .meta {
+      margin: 0;
+      font-size: 9.8pt;
+      color: #444444;
+    }
+
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      margin: 14pt 0 6pt 0;
+      line-height: 1.25;
+    }
+
+    h2:last-of-type {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    p {
+      margin: 0 0 8pt 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8pt;
+      font-size: 9.8pt;
+      line-height: 1.4;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 5.5pt 8pt 5.5pt 0;
+      border-bottom: 0.75pt solid #cccccc;
+    }
+
+    th {
+      font-weight: 700;
+      border-top: 1pt solid #111111;
+      border-bottom: 1pt solid #111111;
+      padding-top: 6pt;
+      padding-bottom: 6pt;
+    }
+
+    th:last-child, td:last-child {
+      padding-right: 0;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 1pt solid #111111;
+    }
+
+    .col-station {
+      width: 14%;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .col-status {
+      width: 19%;
+      white-space: nowrap;
+    }
+
+    .note {
+      margin-top: 9pt;
+      font-size: 9.2pt;
+      color: #333333;
+      line-height: 1.4;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .page {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <h1>Spring Weather Network — Health Report</h1>
+      <p class="meta">Prepared for the Network Coordinator &nbsp;|&nbsp; Data period: 1 March – 11 April 2025 (UTC) &nbsp;|&nbsp; 8 stations</p>
+    </header>
+
+    <h2>1. Which data is good enough for the spring climate summary?</h2>
+    <p>
+      Almost all six weeks of data can be used. No station needs to be left out completely, as long as four simple computer fixes are made (S02 air pressure, S05 map location, S06 clock, and S07 wind speed) and a few bad spells are removed. The only large loss of data is <strong>Station S04</strong>, whose air temperature is not usable from 21 March onward.
+    </p>
+    <p>
+      Across all eight stations, leave out the final 10–20 minutes of sunlight on 11 April—every station shows impossibly bright evening sun at the same time, which is a file problem rather than broken sensors. Ten unusual weather spells (heavy local rain, a warm 5 March at S01, a cold 8 March at S02, and 100% humidity during rain and fog on 30 March) matched nearby stations and should stay in the summary.
+    </p>
+
+    <h2>2. Where should the volunteer technician go next week?</h2>
+    <p>
+      <strong>Send the technician to Station S04.</strong> S04 had two separate issues during the six weeks: its rain gauge was blocked until it was cleared on 2 April (and may already be working normally again), but its temperature sensor has an ongoing problem that cannot be fixed on a computer. Since 21 March, daytime temperatures at S04 have run 2 to 4 &deg;C warmer than nearby stations, with the error rising over time (from +2.2 &deg;C to +4.1 &deg;C) and growing stronger in bright sunshine. Because the fault is persistent and no fixed correction fits, S04’s temperature data is unusable for the rest of the period and the physical setup needs inspection.
+    </p>
+    <p>
+      At S04, the technician should inspect the thermometer’s radiation shield, ventilation, and mounting (and confirm the recently cleared rain gauge is draining properly). Every other ongoing problem can be handled without a visit next week: S02 pressure, S06 timestamps, and S07 wind speeds can all be corrected in the files. Ask the S06 volunteer to reset the clock to UTC, ask the S07 volunteer to check the new wind sensor’s unit setting to confirm the &times;3.6 fix, and keep Station S03 next in line for a future visit if its brief temperature glitches (&minus;40 &deg;C / 85 &deg;C) return.
+    </p>
+
+    <h2>3. Station-by-Station Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-station">Station Number</th>
+          <th class="col-status">Status</th>
+          <th>What to do before publishing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-station">S01</td>
+          <td class="col-status">Ready</td>
+          <td>Use all readings as they are.</td>
+        </tr>
+        <tr>
+          <td class="col-station">S02</td>
+          <td class="col-status">Fix, then use</td>
+          <td>Air pressure jumped steadily high on 21 March. Subtract 6.7 hPa from 21 March, 17:20 UTC onward; all other readings are fine.</td>
+        </tr>
+        <tr>
+          <td class="col-station">S03</td>
+          <td class="col-status">Drop bad spell</td>
+          <td>Leave out temperature for 18 March, 06:00 to 21 March, 14:00 UTC (stuck at 6.5 &deg;C for 80 hours) and four single impossible readings (&minus;40 &deg;C or 85 &deg;C).</td>
+        </tr>
+        <tr>
+          <td class="col-station">S04</td>
+          <td class="col-status">Drop from 21 Mar</td>
+          <td>Leave out temperature from 21 March onward (reads 2–4 &deg;C too warm in sunshine) and rain for 29 March, 00:00 to 2 April, 16:30 UTC (blocked funnel followed by 33.4 mm of trapped water draining out).</td>
+        </tr>
+        <tr>
+          <td class="col-station">S05</td>
+          <td class="col-status">Drop bad spell</td>
+          <td>Leave out humidity for 7 March, 08:10 to 11 March, 00:00 UTC (readings remained between 93% and 105% for approximately 88 hours, including 451 values above 100%). Also fix the station’s map location on the master sheet (change latitude 39.57 to 39.7540, which was 20.5 km off).</td>
+        </tr>
+        <tr>
+          <td class="col-station">S06</td>
+          <td class="col-status">Fix, then use</td>
+          <td>The station clock fell 6 hours behind UTC starting at the 24 March, 10:10 logged reading (true time 16:10 UTC). Shift those timestamps forward by 6 hours; all weather readings are good.</td>
+        </tr>
+        <tr>
+          <td class="col-station">S07</td>
+          <td class="col-status">Fix, then use*</td>
+          <td>After the wind sensor swap on 26 March, speeds dropped to about a quarter of nearby stations (metres per second saved as km/h). Exclude the 26 March, 15:40 UTC installation reading and multiply wind speed by 3.6 from 26 March, 15:50 UTC onward.</td>
+        </tr>
+        <tr>
+          <td class="col-station">S08</td>
+          <td class="col-status">Clean &amp; use</td>
+          <td>Delete the extra copy of 5 April saved at the end of the file (keep the original). Note that approximately 36 hours are missing (35.7 hours: 16 March, 14:00 to 18 March, 01:30 UTC) and cannot be recovered.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      *S07’s &times;3.6 wind correction is inferred from nearby stations rather than sensor documentation; confirm the unit setting with the site volunteer before final publication. All times are listed in UTC to match the data files.
+    </p>
+
+  </div>
+</body>
+</html>
