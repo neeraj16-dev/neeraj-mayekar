@@ -41,7 +41,7 @@ def make_pack(folder: Path, rows_fn=None, gps_fn=None, sheet_lat=LAT, days=2):
         f.write(f"X1,Test,{sheet_lat},{LON},{ELEV},2024-01-01,10\n")
     times = pd.date_range("2025-01-01", periods=days * 144, freq="10min")
     rows = [dict(timestamp_utc=t.strftime("%Y-%m-%d %H:%M"), temp_c=f"{i % 50 / 10:.1f}",
-                 rh_pct="50.0") for i, t in enumerate(times)]
+                 rh_pct=f"{40 + i % 30}.0") for i, t in enumerate(times)]   # varying, so not 'stuck'
     gps = [(t + pd.Timedelta(seconds=1), nmea_rmc(t)) for t in pd.date_range(times[0], times[-1], freq="h")]
     if rows_fn:
         rows_fn(rows)

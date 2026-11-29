@@ -109,7 +109,9 @@ def load_pack(folder) -> dict:
                 out[c] = pd.to_numeric(df[c].replace("", None), errors="coerce")
         else:
             problems.append("station is in stations.csv but has no data file")
-            channels, out = [], pd.DataFrame(columns=["line", "logged"])
+            channels = []
+            out = pd.DataFrame({"line": pd.Series(dtype="int64"),
+                                "logged": pd.Series(dtype="datetime64[ns]")})
 
         stations[sid] = Station(sid, m, out, channels, parse_nmea(folder / "gps" / f"{sid}.nmea"),
                                 problems)
