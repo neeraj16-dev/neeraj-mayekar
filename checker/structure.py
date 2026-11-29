@@ -51,20 +51,25 @@ def fix_clock(st, flags):
         hours = seg.offset_min / 60
         ahead = "ahead of" if seg.offset_min > 0 else "behind"
         size = f"{abs(hours):g} h" if seg.offset_min % 60 == 0 else f"{abs(seg.offset_min)} min"
-        fix = f"{'subtract' if seg.offset_min > 0 else 'add'} {size}"
+        fix = f"subtract {size} from" if seg.offset_min > 0 else f"add {size} to"
         rows = st.data.iloc[a:b + 1]
         flags.append(Flag(
             st.id, "timestamp_utc", rows.t.iloc[0], rows.t.iloc[-1],
             f"logger clock {size} {ahead} UTC", "correct",
             f"{seg.n} checksum-valid GPS fixes (NMEA lines {seg.first_line}-{seg.last_line}) show the "
             f"logger clock {size} {ahead} GPS UTC from CSV line {int(rows.line.iloc[0])} "
-            f"(logged {fmt(rows.logged.iloc[0])}) to line {int(rows.line.iloc[-1])}; {fix} to these "
-            f"timestamps (and to the logger timestamps in the NMEA file, not the GPS times inside the sentences)."))
+            f"(logged {fmt(rows.logged.iloc[0])}) to line {int(rows.line.iloc[-1])}; {fix} these "
+            f"timestamp_utc values (and the logger timestamps in the NMEA file, not the GPS times inside the sentences)."))
     return interval
 
 
 def check_structure(st, network_start, network_end, interval, flags):
     d = st.data
+    if len(d) == 0:
+        flags.append(Flag(st.id, "all", network_start, network_end, "no data file", "exclude",
+                          "The station is listed in stations.csv but the pack has no data file for it; "
+                          "there are no readings to use."))
+        return
     bad_t = d[d.t.isna()]
     for _, r in bad_t.iterrows():
         flags.append(Flag(st.id, "all", None, None, "unreadable timestamp", "exclude",

@@ -39,9 +39,12 @@ def check_position(st, flags, start, end):
         return
     lat, lon = float(ok.lat.median()), float(ok.lon.median())
     s_lat, s_lon = st.meta.get("lat"), st.meta.get("lon")
-    if s_lat is not None and not pd.isna(s_lat) and not pd.isna(s_lon):
+    if s_lat is None or pd.isna(s_lat) or pd.isna(s_lon):
+        st.lat_used, st.lon_used = lat, lon          # no sheet position: use GPS
+    else:
         dist = _dist_m(lat, lon, s_lat, s_lon)
         if dist > POS_TOL_M:
+            st.lat_used, st.lon_used = lat, lon      # later sun-position checks use GPS
             lat_off = _dist_m(lat, s_lon, s_lat, s_lon)
             lon_off = _dist_m(s_lat, lon, s_lat, s_lon)
             which = []
@@ -52,7 +55,7 @@ def check_position(st, flags, start, end):
             flags.append(Flag(
                 st.id, "metadata", start, end, "station position wrong in stations.csv", "correct",
                 f"The median of {len(ok)} checksum-valid GPS fixes is {dist / 1000:.1f} km from the "
-                f"install sheet; correct {' and '.join(which)} (GPS fixes scatter by only "
+                f"install sheet; in stations.csv correct {' and '.join(which)} (decimal degrees; GPS fixes scatter by only "
                 f"{ok.lat.std() * 111_320:.0f} m)."))
     alt = g[g.checksum_ok & g.valid & g.alt.notna()].alt
     elev = st.meta.get("elevation_m")
@@ -61,4 +64,4 @@ def check_position(st, flags, start, end):
             flags.append(Flag(
                 st.id, "metadata", start, end, "station elevation wrong in stations.csv", "correct",
                 f"The median GPS altitude of {len(alt)} fixes is {alt.median():.0f} m against "
-                f"{elev:g} m on the sheet; correct elevation_m to {alt.median():.0f}."))
+                f"{elev:g} m on the sheet; in stations.csv correct elevation_m to {alt.median():.0f} m."))
